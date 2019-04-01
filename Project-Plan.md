@@ -1,13 +1,13 @@
-Project Plan
-Overview
-Goals
-Type of sample
-Type of data
-Which analyses / Softwares
-Time frame
-attention to checkpoints
-plan for long running times
-Data management plan
+# Project Plan
+## Overview
+## Goals
+## Type of sample
+## Type of data
+## Which analyses / Softwares
+## Time frame
+## attention to checkpoints
+## plan for long running times
+## Data management plan
 
 What is the aim of your project? What question(s) do you want to answer with your
 research?
