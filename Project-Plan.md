@@ -1,9 +1,32 @@
 # Overview
+This project is working on the data of Zhang _et al._ from the paper "RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum"
 ## Goals
-The purpose of this study is to determine fitness of vancomycin-resistant enterococcus faecium. In order to do this, the genome has to be assembled,
+The purpose of this study is to determine fitness of vancomycin-resistant enterococcus faecium. In order to do this, the genome has to be assembled, the RNA-expression level has to be quantified of the resistant genes and the Tn
 ## Type of sample
 ## Type of data
-## Which analyses / Softwares - Workflow
+
+What is the aim of your project? What question(s) do you want to answer with your
+research?
+
+What type of analyses will you perform in order to answer these questions? And in
+which order? Which softwares will you use? Are there any time bottlenecks? If so,
+can you identify any analyses that will require longer times?
+
+What is the time frame for your project? Can you define some time checkpoints for
+when you should have finished certain analyses? When do you need to have finished
+running all the softwares so you can start to analyze the data?
+
+What types of data will you be handling? How much space do you need in order to
+store those data? (You might not know that in advance, but pay attention to this as
+you work and manage your available space!)
+
+How will you organize your data? (see “Project Organization”)
+
+# Analyses & Software
+# Time Frame
+## Checkpoints
+## Long run-times
+## Workflow
 ### Genomic
 1. Genome assembly using Canu
 2. Correction using the BWA aligner (BWA-MEM) (reads trimming?)
@@ -29,29 +52,5 @@ for strand specific analysis.
 genes were calculated using REST 2009 V2.0.13. Housekeeping gene: _tuf_A
 
 ### Tn-Seq
-
-## attention to checkpoints
-## plan for long running times
-
-
-What is the aim of your project? What question(s) do you want to answer with your
-research?
-
-What type of analyses will you perform in order to answer these questions? And in
-which order? Which softwares will you use? Are there any time bottlenecks? If so,
-can you identify any analyses that will require longer times?
-
-What is the time frame for your project? Can you define some time checkpoints for
-when you should have finished certain analyses? When do you need to have finished
-running all the softwares so you can start to analyze the data?
-
-What types of data will you be handling? How much space do you need in order to
-store those data? (You might not know that in advance, but pay attention to this as
-you work and manage your available space!)
-
-How will you organize your data? (see “Project Organization”)
-
-# Analyses & Software
-
 
 # Data Management Plan
