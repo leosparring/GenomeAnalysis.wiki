@@ -1,5 +1,4 @@
-# Project Plan
-## Overview
+# Overview
 ## Goals
 The purpose of this study is to determine fitness of vancomycin-resistant enterococcus faecium. In order to do this, the genome has to be assembled,
 ## Type of sample
@@ -52,3 +51,5 @@ store those data? (You might not know that in advance, but pay attention to this
 you work and manage your available space!)
 
 How will you organize your data? (see “Project Organization”)
+
+# Analyses & Software
