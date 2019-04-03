@@ -1,13 +1,3 @@
-# Overview
-This project is working on the data of Zhang _et al._ from the paper "RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum".
-
-## Goals
-The purpose of this study is to determine fitness of vancomycin-resistant enterococcus faecium. In order to do this, the genome has to be assembled, the RNA-expression level has to be quantified of the resistant genes and the Tn
-
-## Type of sample
-
-
-## Type of data
 
 What is the aim of your project? What question(s) do you want to answer with your
 research?
@@ -26,7 +16,37 @@ you work and manage your available space!)
 
 How will you organize your data? (see “Project Organization”)
 
+# Overview
+This project is working on the data of Zhang _et al._ from the paper "RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum".
+
+## Goals
+The purpose of this study is to determine fitness of vancomycin-resistant enterococcus faecium. In order to do this, the genome has to be assembled, the RNA-expression level has to be quantified of the resistant genes and the transposon screening library will be analyzed. 
+
+## Type of sample
+The species is Enterococcus faecium. It is commensal of the human GI-tract and a common cause of sepsis. It is still unknown how the bacteria can survive and grow in blood. During an outbreak of vancomycin resistant enterococcus infections, E. faecium of strain E745 was obtained by rectal swab. 
+
+## Type of data
+### Genomic data
+* Illumina
+* Nanopore
+* PacBio
+
+### Transcriptomic data
+* RNA-Seq from bacteria grown in serum
+* RNA-Seq from bacteria grown in brain heart infusion broth
+* Tn-Seq from bacteria grown in serum
+* Tn-Seq from bacteria grown in human serum
+* Tn-Seq from bacteria in brain heart infusion broth
+
 # Analyses & Software
+### Genomic data
+* Trimmomatic - For reads preprocessing
+* Canu - For primary assembly.
+* Spades - For combining long and short reads.
+
+### RNA-Seq
+*
+
 # Time Frame
 ## Checkpoints
 ## Long run-times
