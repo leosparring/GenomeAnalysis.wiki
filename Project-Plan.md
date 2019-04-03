@@ -45,15 +45,41 @@ The species is Enterococcus faecium. It is commensal of the human GI-tract and a
 * Spades - For combining long and short reads.
 
 ### RNA-Seq
-*
+* Trinity - For RNA Assembly (not for paper 1 in the lab manual???)
+* Quast - Assembly evaluation
+* MUMmerplot - Assembly evaluation
+* BCFtools - Assembly evaluation (takes more than 15 min, ca 1.5 h)
+* Prokka - Genome annotation
+* BWA - To align RNA reads.
+* Htseq - Differential expression
+* Deseq2(R) - Differential expression 
 
 # Time Frame
 ## Checkpoints
+Here is listed a plan for when each step of the project should be done.
+
+* Genome assembly with PacBio reads.
+* Assembly evaluation.
+* Structural and functional annotation.
+* Synteny comparison with a closely related genome.
+* Reads preprocessing: trimming + quality check (before and after)
+* RNA-Seq reads alignment against assembled genome.
+* Differential expression analysis between rich medium and heat-inactivated serum
+conditions.
+Extra analyses:
+* Genome assembly with Illumina and Nanopore reads.
+* Assembly evaluation (extra methods).
+* Plasmid identification.
+* SNPs calling.
+* Evaluate antibiotic resistance potential.
+* Identify essential genes for growth in human serum based on the Tn-Seq data
+
 ## Long run-times
 ## Workflow
 ### Genomic
+0. Reads trimming using trimmomatic (?)
 1. Genome assembly using Canu
-2. Correction using the BWA aligner (BWA-MEM) (reads trimming?)
+2. Correction using the BWA aligner (BWA-MEM)
 3. contig scaffolding by gap spanning PCR and for one gap, SPAdes assembler with NinION 2D reads -> Complete assembly of plasmid.
 4. Sequence coverage of chromosomal and plasmid
 sequences determined with SAMtools (version 0.1.18)
