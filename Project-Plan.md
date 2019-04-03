@@ -1,9 +1,26 @@
 # Project Plan
 ## Overview
 ## Goals
+The purpose of this study is to determine fitness of vancomycin-resistant enterococcus faecium. In order to do this, the genome has to be assembled,
 ## Type of sample
 ## Type of data
-## Which analyses / Softwares
+## Which analyses / Softwares - Workflow
+1. Genome assembly using Canu
+2. Correction using the BWA aligner (BWA-MEM)
+3. contig scaffolding by gap spanning PCR and for one gap, SPAdes assembler with NinION 2D reads -> Complete assembly of plasmid.
+4. Sequence coverage of chromosomal and plasmid
+sequences determined with SAMtools (version 0.1.18)
+5. SAMtools base-calling and assembly errors,
+by aligning short reads to assembled contigs. A base was
+corrected using the consensus of aligned reads.
+6. The corrected sequences are annotated using Prokka (version
+1.10) 
+7. Maximum likelihood phylogenetic tree using ParSNP with data: the core genome of E. faecium E745 and an additional 72 E. faecium strains representing the global diversity of the species. Options: -c (forcing inclusion of all genome sequences) and -x (enabling recombination detection and filtering)
+8. Visualization of tree using MEGA
+9. Antibiotic resistance genes in the assembled
+genome sequence of E. faecium E745 identified using
+ResFinder.
+
 ## Time frame
 ## attention to checkpoints
 ## plan for long running times
