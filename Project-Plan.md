@@ -30,10 +30,9 @@ genes were calculated using REST 2009 V2.0.13. Housekeeping gene: _tuf_A
 
 ### Tn-Seq
 
-## Time frame
 ## attention to checkpoints
 ## plan for long running times
-## Data management plan
+
 
 What is the aim of your project? What question(s) do you want to answer with your
 research?
@@ -53,3 +52,6 @@ you work and manage your available space!)
 How will you organize your data? (see “Project Organization”)
 
 # Analyses & Software
+
+
+# Data Management Plan
