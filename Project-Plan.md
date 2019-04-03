@@ -7,7 +7,7 @@ The purpose of this study is to determine fitness of vancomycin-resistant entero
 ## Which analyses / Softwares - Workflow
 ### Genomic
 1. Genome assembly using Canu
-2. Correction using the BWA aligner (BWA-MEM)
+2. Correction using the BWA aligner (BWA-MEM) (reads trimming?)
 3. contig scaffolding by gap spanning PCR and for one gap, SPAdes assembler with NinION 2D reads -> Complete assembly of plasmid.
 4. Sequence coverage of chromosomal and plasmid
 sequences determined with SAMtools (version 0.1.18)
@@ -26,12 +26,10 @@ ResFinder.
 1. Data analysis was performed
 using Rockhopper, using the default settings
 for strand specific analysis.
-2. Transcript levels, relative to tufA, of the assayed
+2. Transcript levels, relative to _tuf_A, of the assayed
 genes were calculated using REST 2009 V2.0.13. Housekeeping gene: _tuf_A
 
 ### Tn-Seq
-
-
 
 ## Time frame
 ## attention to checkpoints
