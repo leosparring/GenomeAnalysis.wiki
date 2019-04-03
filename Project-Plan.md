@@ -1,8 +1,12 @@
 # Overview
-This project is working on the data of Zhang _et al._ from the paper "RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum"
+This project is working on the data of Zhang _et al._ from the paper "RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum".
+
 ## Goals
 The purpose of this study is to determine fitness of vancomycin-resistant enterococcus faecium. In order to do this, the genome has to be assembled, the RNA-expression level has to be quantified of the resistant genes and the Tn
+
 ## Type of sample
+
+
 ## Type of data
 
 What is the aim of your project? What question(s) do you want to answer with your
