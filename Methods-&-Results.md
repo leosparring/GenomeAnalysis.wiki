@@ -4,7 +4,7 @@ This page includes documentation for how each step of the analysis was performed
 # Genome Analysis
 
 **2019-04-04**
-## Data
+## Data for canu
 Pacbio in 7 files.
 m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz
 m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz.save
@@ -22,9 +22,36 @@ https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3433357/
 
 Primary assembly was performed with script: 190404_canu_pacbio_assembly.sh
 
-output placed in 
+Output was placed in 
 /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190404_genome_assembly_pacbio
-with filename: 190404_pacbio_assembly
+with prefix filename: 190404_pacbio_assembly
+
+## Data for Illumina
+E745-1.L500_SZAXPI015146-56_1_clean.fq.gz
+E745-1.L500_SZAXPI015146-56_2_clean.fq.gz
+
+## Quality control of genomic data using FastQC
+Created metadata files:
+190404_E745-1.L500_SZAXPI015146-56_1_clean_fastqc.zip
+190404_E745-1.L500_SZAXPI015146-56_1_clean_fastqc.html
+190404_E745-1.L500_SZAXPI015146-56_2_clean_fastqc.zip
+190404_E745-1.L500_SZAXPI015146-56_2_clean_fastqc.html
+
+All of the reads were above Q28
+However, there was a weak warning about overrepresented KMERs for the second file.
+
+## Assembly evaluation using Quast, MuMmerplot, BCFtools
+
+**2019-04-05**
+
+## Alignment of Illumina reads with BWA
+
+## Assembly improvement with Pilon and SAMtools
+
+## Samtools
+
+## Annotation using Prokka
+
 
 
 
