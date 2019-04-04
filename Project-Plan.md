@@ -87,8 +87,10 @@ sequences determined with (SAMtools(?), BCFtools 90 min, MUMmerplot, Quast 15 mi
 by aligning short reads to assembled contigs. A base was
 corrected using the consensus of aligned reads.
 55. RNA assembly using trinity.
-6. The corrected sequences are annotated using Prokka (version
-1.10)
+Assess assembly: ideally at least 80 % of the input reads are represented by the transcriptome assembly. Maybe contamination in extracted RNA? Examine the representation of full-length reconstrcuted protein-coding genes (blast against known protein sequences).
+Compute the E90N50 trasncript contig length.
+Detonate? TransRate?.
+6. The corrected sequences are annotated using Prokka (version 1.10)
 **Done before 2019-04-12**
 
 **Possible steps**
