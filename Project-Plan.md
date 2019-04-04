@@ -109,4 +109,4 @@ genes were calculated using REST 2009 V2.0.13. Housekeeping gene: _tuf_A
 ### Tn-Seq
 
 # Data Management Plan
-See tree structure file
+See folder structure file
