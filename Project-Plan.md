@@ -103,7 +103,7 @@ ResFinder.
 
 ### RNA-Seq
 1. Data analysis was performed
-using Rockhopper, using the default settings
+using Trinity, using the default settings
 for strand specific analysis.
 2. Transcript levels, relative to _tuf_A, of the assayed
 genes were calculated using REST 2009 V2.0.13. Housekeeping gene: _tuf_A
