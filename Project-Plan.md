@@ -77,19 +77,24 @@ Extra analyses:
 ## Long run-times
 ## Workflow
 ### Genomic
-0. Reads trimming using trimmomatic (?)
-1. Genome assembly using Canu
+0. Reads trimming using trimmomatic (?) - 50 min runtime
+1. Genome assembly using Canu - 4.5 h
 2. Correction using the BWA aligner (BWA-MEM)
-3. contig scaffolding by gap spanning PCR and for one gap, SPAdes assembler with NinION 2D reads -> Complete assembly of plasmid.
-4. Sequence coverage of chromosomal and plasmid
-sequences determined with SAMtools (version 0.1.18)
-5. SAMtools base-calling and assembly errors,
+3. Contig scaffolding by gap spanning PCR and for one gap, SPAdes assembler with NinION 2D reads -> Complete assembly of plasmid - 2 h runtime
+4. Assembly validation. Sequence coverage of chromosomal and plasmid
+sequences determined with (SAMtools(?), BCFtools 90 min, MUMmerplot, Quast 15 min,
+5. SAMtools base-calling and assembly errors(?),
 by aligning short reads to assembled contigs. A base was
 corrected using the consensus of aligned reads.
+55. RNA assembly using trinity.
 6. The corrected sequences are annotated using Prokka (version
-1.10) 
+1.10)
+**Done before 2019-04-12**
+
+**Possible steps**
 7. Maximum likelihood phylogenetic tree using ParSNP with data: the core genome of E. faecium E745 and an additional 72 E. faecium strains representing the global diversity of the species. Options: -c (forcing inclusion of all genome sequences) and -x (enabling recombination detection and filtering)
 8. Visualization of tree using MEGA
+
 9. Antibiotic resistance genes in the assembled
 genome sequence of E. faecium E745 identified using
 ResFinder.
@@ -104,3 +109,53 @@ genes were calculated using REST 2009 V2.0.13. Housekeeping gene: _tuf_A
 ### Tn-Seq
 
 # Data Management Plan
+
+Tree structure:
+.
+├── bin
+├── folder_structure.txt
+├── GenomeAnalysis
+│   ├── genome_analysis
+│   │   ├── analyses
+│   │   │   ├── 01_preprocessing
+│   │   │   │   └── readme.txt
+│   │   │   ├── 02_genome_assembly
+│   │   │   │   └── readme.txt
+│   │   │   └── 03_structural_annotation
+│   │   │       └── readme.txt
+│   │   ├── code
+│   │   │   └── readme.txt
+│   │   └── data
+│   │       ├── metadata
+│   │       │   └── readme.txt
+│   │       ├── raw_data
+│   │       │   ├── genomics_data
+│   │       │   │   ├── illumina
+│   │       │   │   │   ├── E745-1.L500_SZAXPI015146-56_1_clean.fq.gz -> /proj/g2019003/nobackup/private/1_Zhang_2017/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz
+│   │       │   │   │   └── E745-1.L500_SZAXPI015146-56_2_clean.fq.gz -> /proj/g2019003/nobackup/private/1_Zhang_2017/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz
+│   │       │   │   ├── nanopore
+│   │       │   │   │   └── E745_all.fasta.gz -> /proj/g2019003/nobackup/private/1_Zhang_2017/genomics_data/Nanopore/E745_all.fasta.gz
+│   │       │   │   └── pacbio
+│   │       │   │       ├── m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz -> /proj/g2019003/nobackup/private/1_Zhang_2017/genomics_data/PacBio/m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz
+│   │       │   │       ├── m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz.save -> /proj/g2019003/nobackup/private/1_Zhang_2017/genomics_data/PacBio/m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz.save
+│   │       │   │       ├── m131023_233432_42174_c100519312550000001823081209281335_s1_X0.2.subreads.fastq.gz -> /proj/g2019003/nobackup/private/1_Zhang_2017/genomics_data/PacBio/m131023_233432_42174_c100519312550000001823081209281335_s1_X0.2.subreads.fastq.gz
+│   │       │   │       ├── m131023_233432_42174_c100519312550000001823081209281335_s1_X0.3.subreads.fastq.gz -> /proj/g2019003/nobackup/private/1_Zhang_2017/genomics_data/PacBio/m131023_233432_42174_c100519312550000001823081209281335_s1_X0.3.subreads.fastq.gz
+│   │       │   │       ├── m131024_200535_42174_c100563672550000001823084212221342_s1_p0.1.subreads.fastq.gz -> /proj/g2019003/nobackup/private/1_Zhang_2017/genomics_data/PacBio/m131024_200535_42174_c100563672550000001823084212221342_s1_p0.1.subreads.fastq.gz
+│   │       │   │       ├── m131024_200535_42174_c100563672550000001823084212221342_s1_p0.2.subreads.fastq.gz -> /proj/g2019003/nobackup/private/1_Zhang_2017/genomics_data/PacBio/m131024_200535_42174_c100563672550000001823084212221342_s1_p0.2.subreads.fastq.gz
+│   │       │   │       └── m131024_200535_42174_c100563672550000001823084212221342_s1_p0.3.subreads.fastq.gz -> /proj/g2019003/nobackup/private/1_Zhang_2017/genomics_data/PacBio/m131024_200535_42174_c100563672550000001823084212221342_s1_p0.3.subreads.fastq.gz
+│   │       │   ├── readme.txt
+│   │       │   └── transcriptomics_data
+│   │       │       ├── RNA-Seq_BH -> /proj/g2019003/nobackup/private/1_Zhang_2017/transcriptomics_data/RNA-Seq_BH
+│   │       │       ├── RNA-Seq_Serum -> /proj/g2019003/nobackup/private/1_Zhang_2017/transcriptomics_data/RNA-Seq_Serum
+│   │       │       ├── Tn-Seq_BHI -> /proj/g2019003/nobackup/private/1_Zhang_2017/transcriptomics_data/Tn-Seq_BHI
+│   │       │       ├── Tn-Seq_HSerum -> /proj/g2019003/nobackup/private/1_Zhang_2017/transcriptomics_data/Tn-Seq_HSerum
+│   │       │       └── Tn-Seq_Serum -> /proj/g2019003/nobackup/private/1_Zhang_2017/transcriptomics_data/Tn-Seq_Serum
+│   │       └── trimmed_data
+│   │           └── readme.txt
+│   └── README.md
+├── glob
+│   └── private
+└── private
+
+25 directories, 19 files
+
