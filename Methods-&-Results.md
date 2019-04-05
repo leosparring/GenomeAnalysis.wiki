@@ -40,9 +40,28 @@ Created metadata files:
 All of the reads were above Q28
 However, there was a weak warning about overrepresented KMERs for the second file.
 
+**2019-04-05**
+## Correction of draft assembly using BWA mem, samtools and Pilon
+
+The bwa alignment was run with the commands:
+
+bwa index /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190404_genome_assembly_pacbio/190404_pacbio_assembly.contigs.fasta
+
+bwa mem -M -t 2 /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190404_genome_assembly_pacbio/190404_pacbio_assembly.contigs.fasta /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz > 190405_bwa_illumina_correction_aln_1.sam
+
+The output file was placed in
+GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/
+
+Samtools was used with the command
+samtools view -Sb  190405_bwa_illumina_correction_aln_1.sam  >  190405_bwa_illumina_correction_aln_1.bam
+
+
+
+
+
 ## Assembly evaluation using Quast, MuMmerplot, BCFtools
 
-**2019-04-05**
+
 
 ## Alignment of Illumina reads with BWA
 
