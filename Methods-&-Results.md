@@ -55,19 +55,37 @@ GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correct
 Samtools was used with the command
 samtools view -Sb  190405_bwa_illumina_correction_aln_1.sam  >  190405_bwa_illumina_correction_aln_1.bam
 
+sorting using:
+
+samtools sort 190405_bwa_illumina_correction_aln_1.bam -o 190405_bwa_illumina_correction_aln_1.sorted.bam
 
 
+Indexing using:
 
+samtools index GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/190405_bwa_illumina_correction_aln_1.sorted.bam
+
+## Pilon assembly improvement
+
+pilon --genome /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190404_genome_assembly_pacbio/190404_pacbio_assembly.contigs.fasta --bam GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/190405_bwa_illumina_correction_aln_1.sorted.bam --output 190405_pilon_illumina_to_pacbio
+
+## Visualization of genome with igv
+
+Commands:
+
+module load java
+module load IGV
+
+igv-node with pacbio 
+
+made a figure: 190405_IGV_illumina_to_pacbio.png
+
+## Assembly of nanopore and illumina using spades
+
+This was performed with the script: 
+
+spades.py -t 2 --nanopore ~/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/nanopore/E745_all.fasta.gz -1 ~/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz -2 ~/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz -o ~/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_spades_assembly
 
 ## Assembly evaluation using Quast, MuMmerplot, BCFtools
-
-
-
-## Alignment of Illumina reads with BWA
-
-## Assembly improvement with Pilon and SAMtools
-
-## Samtools
 
 ## Annotation using Prokka
 
