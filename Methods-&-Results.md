@@ -88,6 +88,16 @@ spades.py -t 2 --nanopore ~/GenomeAnalysis/genome_analysis/data/raw_data/genomic
 **2019-04-11**
 ## Assembly evaluation using Quast, MuMmerplot, BCFtools
 Downloaded reference genome: ASM17439v2
+Downloaded the genome assembled by the authors of the paper using
+[lesp0343@r333 190411_complete_assembly_paper]$ wget -O CP014529.1.fasta 'https://www.ncbi.nlm.nih.gov/search/api/sequence/CP014529.1/?report=fasta'
+
+made this into a multifasta using cat CP*.fasta > myfile.txt
+
+and
+
+awk '/^>/ {printf("\n%s\n",$0);next; } { printf("%s",$0);}  END {printf("\n");}' < myfile.txt > multifasta.txt
+
+
 
 ### Quast of the corrected pacbio assembly
 Ran quast using python /sw/apps/bioinfo/quast/4.5.4/rackham/bin/quast.py seq
