@@ -102,6 +102,9 @@ awk '/^>/ {printf("\n%s\n",$0);next; } { printf("%s",$0);}  END {printf("\n");}'
 ### Quast of the corrected pacbio assembly
 Ran quast using python /sw/apps/bioinfo/quast/4.5.4/rackham/bin/quast.py seq
 
+python /sw/apps/bioinfo/quast/4.5.4/rackham/bin/quast.py /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/190405_pilon_illumina_to_pacbio.fasta /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/190411_complete_assembly_paper/multifasta.faa 
+
+
 
 ## Annotation using Prokka
 
