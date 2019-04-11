@@ -90,7 +90,7 @@ spades.py -t 2 --nanopore ~/GenomeAnalysis/genome_analysis/data/raw_data/genomic
 Downloaded reference genome: ASM17439v2
 
 ### Quast of the corrected pacbio assembly
-Ran quast
+Ran quast using python /sw/apps/bioinfo/quast/4.5.4/rackham/bin/quast.py seq
 
 
 ## Annotation using Prokka
