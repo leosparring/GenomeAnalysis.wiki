@@ -108,7 +108,24 @@ https://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blo
 
 ## Annotation using Prokka
 
+**2019-04-24**
 
+## Synteny comparison with a closely related genome
+
+Eenterococcus casseliflavus was used for synteny comparison
+
+scp copy with
+
+scp GCF_000157355.2_ASM15735v2_genomic.gff.gz lesp0343@rackham.uppmax.uu.se:/home/lesp0343/GenomeAnalysis/
+
+
+
+
+## Synteny comparison with the annotated genome of the paper
+
+## Trimming with trimmomatic
+
+## Bowtie mapping
 
 
 
