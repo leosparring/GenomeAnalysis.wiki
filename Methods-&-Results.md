@@ -121,9 +121,24 @@ scp GCF_000157355.2_ASM15735v2_genomic.gff.gz lesp0343@rackham.uppmax.uu.se:/hom
 
 
 
-## Synteny comparison with the annotated genome of the paper
+## Synteny comparison with the annotated genome
+
+Reference genome downloaded from ncbi. accession: GCF_000174395.2_ASM17439v2
+
+Made a database of my assembled genome.
+
+makeblastdb -in Genome1 -dbtype nucl
+
+Ran blast, corrected genome vs ncbi genome fasta sequences.
+
+[lesp0343@rackham2 190405_genome_correction_illumina]blastn -query /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/190411_reference_genome/GCF_000174395.2_ASM17439v2/GCF_000174395.2_ASM17439v2_genomic.fna -db 190405_pilon_illumina_to_pacbio.fasta -evalue 1 -task megablast -outfmt 6 > 190425_pilonCorrection_vs_ncbiGenome.crunch
+
+Then opened ACT with the comparison file 190425_pilonCorrection_vs_ncbiGenome.crunch
+and the fna file from ncbi and the gff file of my Prokka annotation
 
 ## Trimming with trimmomatic
+
+
 
 ## Bowtie mapping
 
