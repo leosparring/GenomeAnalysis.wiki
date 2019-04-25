@@ -138,9 +138,14 @@ and the fna file from ncbi and the gff file of my Prokka annotation
 
 ## Trimming with trimmomatic
 
+trimmomatic PE -threads 2 -phred33 
+<logFile>] >] [-basein <inputBase> | <input 1> <input 2>] [-baseout <outputBase> |
+<unpaired output 1> <paired output 2> <unpaired output 2> <step 1> 
 
 
-## Bowtie mapping
+
+## RNA mapping with BWA
+
 
 
 
