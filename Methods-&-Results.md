@@ -150,8 +150,9 @@ trimmomatic PE -threads 2 -phred33
 
 htseq-count /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190411_prokka_annotation_pilon/PROKKA_04112019.gff /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/190425_RNA_mapping/190425_bwa_ERR1797972_pass_BH_sort_sample1.bam /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/190425_RNA_mapping/190506_bwa_ERR1797969_serum_sort_sample1.bam --order=pos --format=bam
 
-gives value error
+Gives value error. So I remove the fasta sequence in a separate file. Then run as 
 
+htseq-count /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/190425_RNA_mapping/190506_bwa_ERR1797969_serum_sort_sample1.bam /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190411_prokka_annotation_pilon/PROKKA_WO_fasta.gff --format=bam > 190506_bwa_ERR1797969_serum_sort_sample1.csv
 
 
 
