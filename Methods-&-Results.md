@@ -5,12 +5,14 @@ This page includes documentation for how each step of the analysis was performed
 
 ## Genome assembly using Canu and Pacbio data.
 Pacbio in 7 files.
+```
 m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz
 m131023_233432_42174_c100519312550000001823081209281335_s1_X0.2.subreads.fastq.gz
 m131023_233432_42174_c100519312550000001823081209281335_s1_X0.3.subreads.fastq.gz
 m131024_200535_42174_c100563672550000001823084212221342_s1_p0.1.subreads.fastq.gz
 m131024_200535_42174_c100563672550000001823084212221342_s1_p0.2.subreads.fastq.gz
 m131024_200535_42174_c100563672550000001823084212221342_s1_p0.3.subreads.fastq.gz
+```
 
 Canu requires an expected genome size. This was obtained from the following article:
 
@@ -19,82 +21,89 @@ Qin, X., Galloway-Peña, J. R., Sillanpaa, J., Roh, J. H., Nallapareddy, S. R., 
 Primary assembly was performed with script: 190404_canu_pacbio_assembly.sh
 
 Command:
-
+```
 canu -p 190404_pacbio_assembly genomeSize=3.1m -d /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190404_genome_assembly_pacbio -pacbio-raw /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/pacbio/*.fastq.gz
+```
 
 ## Assembly improvement with genomic Illumina data
 Due to the high error rate in Pacbio data, short reads of high quality can be mapped to the assembly, and the erroneous bases can be replaced.
 
 This was performed with the forward file:
-
+```
 E745-1.L500_SZAXPI015146-56_1_clean.fq.gz
-
+```
 and the reverse file:
-
+```
 E745-1.L500_SZAXPI015146-56_2_clean.fq.gz
-
+```
 ## Quality control of genomic data using FastQC
 Created metadata files:
+```
 190404_E745-1.L500_SZAXPI015146-56_1_clean_fastqc.zip
 190404_E745-1.L500_SZAXPI015146-56_1_clean_fastqc.html
 190404_E745-1.L500_SZAXPI015146-56_2_clean_fastqc.zip
 190404_E745-1.L500_SZAXPI015146-56_2_clean_fastqc.html
+```
 
 All of the reads were above Q28
 
-However, there was a weak warning about overrepresented KMERs for the second file. These files had already been trimmed. They are OK to be used for assembly improvement
+However, there was a weak warning about overrepresented KMERs for the second file. These files had already been trimmed. They were deemed OK to be used for assembly improvement
 
 ### Correction of draft assembly using BWA mem
 
 The bwa alignment was run with the commands:
-
+```
 bwa index /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190404_genome_assembly_pacbio/190404_pacbio_assembly.contigs.fasta
+```
 
+```
 bwa mem -M -t 2 /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190404_genome_assembly_pacbio/190404_pacbio_assembly.contigs.fasta /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz > 190405_bwa_illumina_correction_aln_1.sam
+```
 
 ### Sam file to bam file using samtools
 
 Samtools was used with the command
+```
 samtools view -Sb  190405_bwa_illumina_correction_aln_1.sam  >  190405_bwa_illumina_correction_aln_1.bam
-
+```
 sorting using:
-
+```
 samtools sort 190405_bwa_illumina_correction_aln_1.bam -o 190405_bwa_illumina_correction_aln_1.sorted.bam
-
+```
 Indexing using:
-
+```
 samtools index GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/190405_bwa_illumina_correction_aln_1.sorted.bam
-
+```
 ### Pilon assembly improvement
 
 Pilon performs the actual assembly improvement. It was run using the following command:
-
+```
 pilon --genome /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190404_genome_assembly_pacbio/190404_pacbio_assembly.contigs.fasta --bam GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/190405_bwa_illumina_correction_aln_1.sorted.bam --output 190405_pilon_illumina_to_pacbio
+```
 
 ## Visualization of genome assembly with IGV
 
 Commands:
-
+```
 module load java
 module load bioinfo-tools
 module load IGV
 igv-node
-
-made a figure: 190405_IGV_illumina_to_pacbio.png
+```
 
 ![](https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/figures/190405_IGV_illumina_to_pacbio.png?raw=true)
 
 In this image, the mapped illumina reads are visualized against the genome assembly.
 
-
-
 ## Assembly of nanopore and illumina using Spades
 
-using spades, it is possible to construct a genome assembly in a single commad. This will be done with both Illumina and Nanopore data.
+Using spades, it is possible to construct a genome assembly in a single command. This will be done with both Illumina and Nanopore data.
 
 This was performed with the following command: 
 
+```
 spades.py -t 2 --nanopore ~/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/nanopore/E745_all.fasta.gz -1 ~/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz -2 ~/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz -o ~/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_spades_assembly
+```
 
 ## Assembly evaluation using Quast
 In order to decide which of the two assemblies to continue with, both of them were evaluated using Quast. 
@@ -103,14 +112,18 @@ Downloaded the genome assembled by the authors of the paper using
 [lesp0343@r333 190411_complete_assembly_paper]$ wget -O CP014529.1.fasta 'https://www.ncbi.nlm.nih.gov/search/api/sequence/CP014529.1/?report=fasta'
 
 This is split into 7 files, containing the whole genome sequence in one, and the 6 plasmids in others. This was made into a single multifasta file by the following commands:
+
+```
 cat CP*.fasta > myfile.txt
 
 awk '/^>/ {printf("\n%s\n",$0);next; } { printf("%s",$0);}  END {printf("\n");}' < myfile.txt > multifasta.txt
-
+```
 ### Quast of the corrected pacbio assembly
 Ran Quast against the authors' assembly using the command:
 
+```
 python /sw/apps/bioinfo/quast/4.5.4/rackham/bin/quast.py /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/190405_pilon_illumina_to_pacbio.fasta /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/190411_complete_assembly_paper/multifasta.faa 
+```
 
 Pacbio assembly compared against the authors' assembly: [Assembly report](http://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/02_genome_assembly/190411_quast_pilon_vs_paper/icarus_viewers/alignment_viewer.html)
 
@@ -119,7 +132,6 @@ Pacbio dotplot: [Mummerplot](http://htmlpreview.github.io/?https://github.com/le
 Nanopore assembly compared against the authors' assembly: [Icarus.html](http://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/02_genome_assembly/190411_quast_nanopore_vs_paper/icarus.html)
 
 Nanopore dotplot: [Mummerplot](http://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/02_genome_assembly/190411_quast_nanopore_vs_paper/contigs_reports/contigs_mummerplot.html)
-
 
 Due to the lower contig number of the Pacbio assembly, the subsequent analyses were performed using this assembly.
 
