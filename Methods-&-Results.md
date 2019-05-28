@@ -112,7 +112,7 @@ Ran Quast against the authors' assembly using the command:
 
 python /sw/apps/bioinfo/quast/4.5.4/rackham/bin/quast.py /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/190405_pilon_illumina_to_pacbio.fasta /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/190411_complete_assembly_paper/multifasta.faa 
 
-Pacbio assembly compared against the authors' assembly: [Icarus.html](http://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/02_genome_assembly/190411_quast_pilon_vs_paper/icarus.html)
+Pacbio assembly compared against the authors' assembly: [Assembly report](http://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/02_genome_assembly/190411_quast_pilon_vs_paper/report.html)
 
 Pacbio dotplot: [Mummerplot](http://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/02_genome_assembly/190411_quast_pilon_vs_paper/contigs_reports/190405_pilon_illumina_to_pacbio_mummerplot.html)
 
