@@ -93,9 +93,9 @@ igv-node
 
 ![](https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/figures/190405_IGV_illumina_to_pacbio.png?raw=true)
 
-In this image, the mapped illumina reads are visualized against the genome assembly.
+In this image, the mapped Illumina reads are visualized against the genome assembly.
 
-## Assembly of nanopore and illumina using Spades
+## Assembly of Nanopore and Illumina data using Spades
 
 Using spades, it is possible to construct a genome assembly in a single command. This will be done with both Illumina and Nanopore data.
 
@@ -169,9 +169,9 @@ and the fna file from ncbi and the gff file of my Prokka annotation
 
 ## Trimming with trimmomatic
 
-trimmomatic PE -threads 2 -phred33 
-<logFile>] >] [-basein <inputBase> | <input 1> <input 2>] [-baseout <outputBase> |
-<unpaired output 1> <paired output 2> <unpaired output 2> <step 1> 
+```
+trimmomatic PE /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/transcriptomics_data/RNA-Seq_Serum/untrimmed/ERR1797969_pass_1.fastq.gz /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/transcriptomics_data/RNA-Seq_Serum/untrimmed/ERR1797969_pass_2.fastq.gz ERR1797969_forward_paired.fq.gz ERR1797969_forward_unpaired.fq.gz ERR1797969_reverse_paired.fq.gz ERR1797969_reverse_unpaired.fq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:25 MINLEN:36
+```
 
 
 
