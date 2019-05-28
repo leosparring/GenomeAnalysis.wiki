@@ -167,31 +167,63 @@ Ran blast, corrected genome vs ncbi genome fasta sequences.
 Then opened ACT with the comparison file 190425_pilonCorrection_vs_ncbiGenome.crunch
 and the fna file from ncbi and the gff file of my Prokka annotation
 
-## Trimming with trimmomatic
+## Trimming with transcriptomic reads
+Performed using trimmomatic and the following command:
 
 ```
 trimmomatic PE /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/transcriptomics_data/RNA-Seq_Serum/untrimmed/ERR1797969_pass_1.fastq.gz /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/transcriptomics_data/RNA-Seq_Serum/untrimmed/ERR1797969_pass_2.fastq.gz ERR1797969_forward_paired.fq.gz ERR1797969_forward_unpaired.fq.gz ERR1797969_reverse_paired.fq.gz ERR1797969_reverse_unpaired.fq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:25 MINLEN:36
 ```
 
+This will remove the first and last 3 bases. The sliding window will calculate the average quality over 4 bases and slide to the end of the read. If the quality is below a phred-score of 25, the read of subsequent bases will be stripped and only the preceding bases will be kept.
 
+Assessment of the trimmed reads was performed with FastQC. This revealed 
+
+...
+
+
+RNA mapping was performed with the already trimmed reads.
 
 ## RNA mapping with BWA
 
-## htseq
+RNA mapping of transcriptomic reads was performed only with reads that reached the quality threshold both in the forward and the reverse files.
 
+Transcriptomic mapping was performed similarly to the previous method of genomic mapping (Illumina reads).
+
+```
+bwa index /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/190405_pilon_illumina_to_pacbio.fasta
+
+bwa mem -M -t 2 /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/190405_pilon_illumina_to_pacbio.fasta /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/transcriptomics_data/RNA-Seq_BH/trim_paired_ERR1797972_pass_1.fastq.gz /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/transcriptomics_data/RNA-Seq_BH/trim_paired_ERR1797972_pass_2.fastq.gz > 190425_bwa_ERR1797972_pass_BH_sample1.sa
+
+samtools view -Sb 190425_bwa_ERR1797972_pass_BH_sample1.sam > 190425_bwa_ERR1797972_pass_BH_sample1.bam
+
+# rm 190425_bwa_ERR1797972_pass_BH_sample1.sam
+```
+and similarly for all serum and BH files.
+
+## Gene counting
+
+Gene counting was performed with HTSeq
+
+The following command gave an error:
+
+´´´
 htseq-count /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190411_prokka_annotation_pilon/PROKKA_04112019.gff /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/190425_RNA_mapping/190425_bwa_ERR1797972_pass_BH_sort_sample1.bam /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/190425_RNA_mapping/190506_bwa_ERR1797969_serum_sort_sample1.bam --order=pos --format=bam
+```
+The error was caused by HTSeq not being able to interpret the .gff file. 
 
-Gives value error. So I remove the fasta sequence in a separate file. Then run as 
+Using the script 190507_GBKtoGTF.py, the gbk file, also outputted by Prokka could be converted into gtf. Using this the following HTSeq command did work:
 
-htseq-count /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/190425_RNA_mapping/190506_bwa_ERR1797969_serum_sort_sample1.bam /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190411_prokka_annotation_pilon/PROKKA_WO_fasta.gff --format=bam > 190506_bwa_ERR1797969_serum_sort_sample1.csv
+```
+htseq-count /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/190425_RNA_mapping/190503_bwa_ERR1797974_BH_sort_sample3.bam /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190411_prokka_annotation_pilon/PROKKA_04112019.gtf --type=CDS --format=bam > 190503_bwa_ERR1797974_BH_sort_sample3.csv
+```
 
-did not work. so I transform the gff file to gtf with
+## Differential Expression Analysis
 
-190507_GBKtoGTF.py
+The differential expression analysis was performed locally with R and DESeq2.
 
-and run htseq with 
+The R code was
 
-htseq-count /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/190425_RNA_mapping/190506_bwa_ERR1797969_serum_sort_sample1.bam /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190411_prokka_annotation_pilon/PROKKA_04112019.gtf --type=CDS --format=bam -o 190506_bwa_ERR1797969_serum_sort_sample1.out > 190506_bwa_ERR1797969_serum_sort_sample1.csv
+```
 
 
 
