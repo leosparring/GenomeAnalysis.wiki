@@ -1,33 +1,36 @@
 # Introduction
-This page includes documentation for how each step of the analysis was performed.
+This page includes documentation for how each step of the analysis was performed. The results, and some answers to the questions of the lab manual.
 
 # Genome Analysis
 
-**2019-04-04**
-## Data for canu
+## Genome assembly using Canu and Pacbio data.
 Pacbio in 7 files.
 m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz
-m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads.fastq.gz.save
 m131023_233432_42174_c100519312550000001823081209281335_s1_X0.2.subreads.fastq.gz
 m131023_233432_42174_c100519312550000001823081209281335_s1_X0.3.subreads.fastq.gz
 m131024_200535_42174_c100563672550000001823084212221342_s1_p0.1.subreads.fastq.gz
 m131024_200535_42174_c100563672550000001823084212221342_s1_p0.2.subreads.fastq.gz
 m131024_200535_42174_c100563672550000001823084212221342_s1_p0.3.subreads.fastq.gz
 
-Ran the analysis without the save file.
+Canu requires an expected genome size. This was obtained from the following article:
 
-## Canu
-genome size taken from
-https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3433357/
+Qin, X., Galloway-Peña, J. R., Sillanpaa, J., Roh, J. H., Nallapareddy, S. R., Chowdhury, S., … Murray, B. E. (2012). Complete genome sequence of Enterococcus faecium strain TX16 and comparative genomic analysis of Enterococcus faecium genomes. BMC microbiology, 12, 135. doi:10.1186/1471-2180-12-135
 
 Primary assembly was performed with script: 190404_canu_pacbio_assembly.sh
 
-Output was placed in 
-/home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190404_genome_assembly_pacbio
-with prefix filename: 190404_pacbio_assembly
+Command:
 
-## Data for Illumina
+canu -p 190404_pacbio_assembly genomeSize=3.1m -d /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190404_genome_assembly_pacbio -pacbio-raw /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/pacbio/*.fastq.gz
+
+## Assembly improvement with genomic Illumina data
+Due to the high error rate in Pacbio data, short reads of high quality can be mapped to the assembly, and the erroneous bases can be replaced.
+
+This was performed with the forward file:
+
 E745-1.L500_SZAXPI015146-56_1_clean.fq.gz
+
+and the reverse file:
+
 E745-1.L500_SZAXPI015146-56_2_clean.fq.gz
 
 ## Quality control of genomic data using FastQC
@@ -38,10 +41,10 @@ Created metadata files:
 190404_E745-1.L500_SZAXPI015146-56_2_clean_fastqc.html
 
 All of the reads were above Q28
-However, there was a weak warning about overrepresented KMERs for the second file.
 
-**2019-04-05**
-## Correction of draft assembly using BWA mem, samtools and Pilon
+However, there was a weak warning about overrepresented KMERs for the second file. These files had already been trimmed. They are OK to be used for assembly improvement
+
+### Correction of draft assembly using BWA mem
 
 The bwa alignment was run with the commands:
 
@@ -49,8 +52,7 @@ bwa index /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assem
 
 bwa mem -M -t 2 /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190404_genome_assembly_pacbio/190404_pacbio_assembly.contigs.fasta /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz > 190405_bwa_illumina_correction_aln_1.sam
 
-The output file was placed in
-GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/
+### Sam file to bam file using samtools
 
 Samtools was used with the command
 samtools view -Sb  190405_bwa_illumina_correction_aln_1.sam  >  190405_bwa_illumina_correction_aln_1.bam
@@ -59,12 +61,13 @@ sorting using:
 
 samtools sort 190405_bwa_illumina_correction_aln_1.bam -o 190405_bwa_illumina_correction_aln_1.sorted.bam
 
-
 Indexing using:
 
 samtools index GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/190405_bwa_illumina_correction_aln_1.sorted.bam
 
-## Pilon assembly improvement
+### Pilon assembly improvement
+
+Pilon performs the actual assembly improvement. It was run using the following command:
 
 pilon --genome /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190404_genome_assembly_pacbio/190404_pacbio_assembly.contigs.fasta --bam GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/190405_bwa_illumina_correction_aln_1.sorted.bam --output 190405_pilon_illumina_to_pacbio
 
@@ -78,6 +81,7 @@ module load IGV
 igv-node with pacbio 
 
 made a figure: 190405_IGV_illumina_to_pacbio.png
+
 
 ## Assembly of nanopore and illumina using spades
 
