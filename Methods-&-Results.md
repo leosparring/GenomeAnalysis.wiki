@@ -71,16 +71,18 @@ Pilon performs the actual assembly improvement. It was run using the following c
 
 pilon --genome /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190404_genome_assembly_pacbio/190404_pacbio_assembly.contigs.fasta --bam GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/190405_bwa_illumina_correction_aln_1.sorted.bam --output 190405_pilon_illumina_to_pacbio
 
-## Visualization of genome with igv
+## Visualization of genome assembly with IGV
 
 Commands:
 
 module load java
+module load bioinfo-tools
 module load IGV
-
-igv-node with pacbio 
+igv-node
 
 made a figure: 190405_IGV_illumina_to_pacbio.png
+In this image, the mapped illumina reads are visualized against the genome assembly.
+
 
 
 ## Assembly of nanopore and illumina using spades
