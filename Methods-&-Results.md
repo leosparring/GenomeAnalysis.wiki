@@ -81,40 +81,48 @@ module load IGV
 igv-node
 
 made a figure: 190405_IGV_illumina_to_pacbio.png
+
+![](https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/figures/190405_IGV_illumina_to_pacbio.png?raw=true)
+
 In this image, the mapped illumina reads are visualized against the genome assembly.
 
 
 
-## Assembly of nanopore and illumina using spades
+## Assembly of nanopore and illumina using Spades
 
-This was performed with the script: 
+using spades, it is possible to construct a genome assembly in a single commad. This will be done with both Illumina and Nanopore data.
+
+This was performed with the following command: 
 
 spades.py -t 2 --nanopore ~/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/nanopore/E745_all.fasta.gz -1 ~/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz -2 ~/GenomeAnalysis/genome_analysis/data/raw_data/genomics_data/illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz -o ~/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_spades_assembly
 
-**2019-04-11**
-## Assembly evaluation using Quast, MuMmerplot, BCFtools
-Downloaded reference genome: ASM17439v2
+## Assembly evaluation using Quast
+In order to decide which of the two assemblies to continue with, both of them were evaluated using Quast. 
+
 Downloaded the genome assembled by the authors of the paper using
 [lesp0343@r333 190411_complete_assembly_paper]$ wget -O CP014529.1.fasta 'https://www.ncbi.nlm.nih.gov/search/api/sequence/CP014529.1/?report=fasta'
 
-made this into a multifasta using cat CP*.fasta > myfile.txt
-
-and
+This is split into 7 files, containing the whole genome sequence in one, and the 6 plasmids in others. This was made into a single multifasta file by the following commands:
+cat CP*.fasta > myfile.txt
 
 awk '/^>/ {printf("\n%s\n",$0);next; } { printf("%s",$0);}  END {printf("\n");}' < myfile.txt > multifasta.txt
 
-
-
 ### Quast of the corrected pacbio assembly
-Ran quast using python /sw/apps/bioinfo/quast/4.5.4/rackham/bin/quast.py seq
+Ran Quast against the authors' assembly using the command:
 
 python /sw/apps/bioinfo/quast/4.5.4/rackham/bin/quast.py /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190405_genome_correction_illumina/190405_pilon_illumina_to_pacbio.fasta /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/190411_complete_assembly_paper/multifasta.faa 
 
-https://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/02_genome_assembly/190411_quast_pilon_vs_paper/results_2019_04_11_15_22_43/report.html
+Pacbio assembly compared against the authors' assembly: [Icarus.html](http://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/02_genome_assembly/190411_quast_pilon_vs_paper/icarus.html)
 
-## Annotation using Prokka
+Nanopore assembly compared against the authors' assembly: [Icarus.html](http://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/02_genome_assembly/190411_quast_nanopore_vs_paper/icarus.html)
 
-**2019-04-24**
+Due to the lower contig number of the Pacbio assembly, the subsequent analyses were performed using this assembly.
+
+## Structural and Functional Annotation
+
+Prokka can rapidly perform both structural and functional annotation of prokaryotic genomes.
+
+
 
 ## Synteny comparison with a closely related genome
 
