@@ -118,7 +118,7 @@ cat CP*.fasta > myfile.txt
 
 awk '/^>/ {printf("\n%s\n",$0);next; } { printf("%s",$0);}  END {printf("\n");}' < myfile.txt > multifasta.txt
 ```
-### Quast of the corrected pacbio assembly
+### Quast with the corrected pacbio assembly
 Ran Quast against the authors' assembly using the command:
 
 ```
