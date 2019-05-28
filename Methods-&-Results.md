@@ -114,9 +114,12 @@ python /sw/apps/bioinfo/quast/4.5.4/rackham/bin/quast.py /home/lesp0343/GenomeAn
 
 Pacbio assembly compared against the authors' assembly: [Icarus.html](http://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/02_genome_assembly/190411_quast_pilon_vs_paper/icarus.html)
 
-Mummerplot: [Mummerplot](http://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/02_genome_assembly/190411_quast_nanopore_vs_paper/contigs_reports/contigs_mummerplot.html)
+Pacbio dotplot: [Mummerplot](http://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/02_genome_assembly/190411_quast_pilon_vs_paper/contigs_reports/190405_pilon_illumina_to_pacbio_mummerplot.html)
 
 Nanopore assembly compared against the authors' assembly: [Icarus.html](http://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/02_genome_assembly/190411_quast_nanopore_vs_paper/icarus.html)
+
+Nanopore dotplot: [Mummerplot](http://htmlpreview.github.io/?https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/02_genome_assembly/190411_quast_nanopore_vs_paper/contigs_reports/contigs_mummerplot.html)
+
 
 Due to the lower contig number of the Pacbio assembly, the subsequent analyses were performed using this assembly.
 
