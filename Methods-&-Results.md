@@ -223,4 +223,8 @@ The differential expression analysis was performed locally with R and DESeq2.
 
 The R code was
 
+### Pathway Interrogation
+
+Pathway interrogation was performed with KEGG
+
 
