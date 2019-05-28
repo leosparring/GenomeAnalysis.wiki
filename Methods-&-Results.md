@@ -206,7 +206,7 @@ Gene counting was performed with HTSeq
 
 The following command gave an error:
 
-´´´
+```
 htseq-count /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/02_genome_assembly/190411_prokka_annotation_pilon/PROKKA_04112019.gff /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/190425_RNA_mapping/190425_bwa_ERR1797972_pass_BH_sort_sample1.bam /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/190425_RNA_mapping/190506_bwa_ERR1797969_serum_sort_sample1.bam --order=pos --format=bam
 ```
 The error was caused by HTSeq not being able to interpret the .gff file. 
