@@ -1,7 +1,9 @@
 # Introduction
 This page includes documentation for how each step of the analysis was performed. The results, and some answers to the questions of the lab manual.
 
-# Genome Analysis
+The aim of this project is to replicate the authors' analyses and results. The goal is also to learn common bioinformatic genome analysis methods. 
+
+# Methods & Results
 
 ## Genome assembly using Canu and Pacbio data.
 Pacbio in 7 files.
