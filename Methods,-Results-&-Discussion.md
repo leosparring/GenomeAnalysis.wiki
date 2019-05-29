@@ -178,12 +178,7 @@ trimmomatic PE /home/lesp0343/GenomeAnalysis/genome_analysis/data/raw_data/trans
 
 This will remove the first and last 3 bases. The sliding window will calculate the average quality over 4 bases and slide to the end of the read. If the quality is below a phred-score of 25, the read of subsequent bases will be stripped and only the preceding bases will be kept.
 
-Assessment of the trimmed reads was performed with FastQC. This revealed 
-
-...
-
-
-RNA mapping was performed with the already trimmed reads.
+Assessment of the trimmed reads was performed with FastQC. This revealed that there was still high adapter content. The average quality did not improve noticeably. Subsequent RNA mapping was performed with the already trimmed reads.
 
 ## RNA mapping with BWA
 
