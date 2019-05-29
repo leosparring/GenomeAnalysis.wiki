@@ -221,7 +221,9 @@ htseq-count /home/lesp0343/GenomeAnalysis/genome_analysis/analyses/190425_RNA_ma
 
 The differential expression analysis was performed locally with R and DESeq2.
 
-The R code was
+The R code can be seen in this differential analysis R-markdown report: [DE.pdf](https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/190521_DifferentialExpression/DE.pdf)
+
+
 
 ### Pathway Interrogation
 
