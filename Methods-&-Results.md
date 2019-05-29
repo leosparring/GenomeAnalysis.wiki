@@ -231,8 +231,19 @@ The upregulated genes in Serum as compared to BHI were similar in this analysis 
 
 
 
-
 ![Upregulated Purine metabolism genes](https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/figures/upregPurine.png)
+
+In the above figure, the pathway leading to nucleotide synthesis in E. faecalis can be seen. Eight of these nodes were upregulated in Serum as compared to control (2.4.2.1.4, 5.3.4.1.3, 2.1.2.2, 6.3.3.1, 6.3.2.6, 2.1.2.3, 3.3.4.1). See full pathway at [KEGG]( https://www.kegg.jp/kegg-bin/show_pathway?efu00230)
+
 
 ![Downregulated fatty acid related genes](https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/figures/FAdownreg.png)
 
+In the above figure, the pathway leading to fatty acid synthesis in E. faecium can be seen. Four of these nodes were downregulated in Serum as compared to control (6.4.1.2, 2.3.1.39, 2.3.1.180, 4.2.1.59). See pathway at [KEGG](https://www.genome.jp/kegg-bin/show_pathway?efu00061+HMPREF0351_10969).
+
+## Conclusion
+
+To conclude. The assembly could be improved by combining the spades and canu assemblies. At least, it would be preferable to add the spades assembly of plasmid 6 to the canu assembly. There are still a few gaps in the assembly in this analysis as compared to the authors'. These could be spanned with the sanger sequenced gap-spanning PCR-products. It would also be good to reduce plasmid 2 to a single contig, instead of the current 2 contigs.
+
+In regards to the differential expression analysis, the authors' results could be replicated to a high extent. The same genes were seen to be upregulated, the pur-gene cluster. The downregulated genes were also consistent with some of the upregulated genes that the authors found in the Tn-seq.
+
+With the knowledge that this analysis provides, it may now be possible to develop a treatment for vancomycin resistant E. faecium bloodstream infections. This might be done by targeting nucleotide synthesis or carbohydrate metabolism in the strain.
