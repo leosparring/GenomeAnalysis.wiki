@@ -223,10 +223,14 @@ The differential expression analysis was performed locally with R and DESeq2.
 
 The R code can be seen in this differential analysis R-markdown report: [DE.pdf](https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/analyses/190521_DifferentialExpression/DE.pdf)
 
+### Results and Discussion of Differential Expression Analysis
+
+41 % of the genes were upregulated and 42 % of the genes were downregulated using a corrected alpha-threshold of 0.05. This is much more than the authors' 27 % differentially expressed genes. A possible reason is that the alpha-value or correction method was chosen differently. 
+
+The upregulated genes in Serum as compared to BHI were similar in this analysis to the authors. A gene cluster of proteins promoting purine synthesis were upregulated. No clear upregulation of carbohydrate genes was seen in this differential expression analysis. Although, the authors did reveal this more thoroughly through the Tn-seq analysis which was not performed here. For downregulated genes there was a clear gene cluster involved in fatty acid synthesis. This is at least congruent with upregulation of carbohydrate metabolism, as fatty acid metabolism decreases when carbohydrate metabolism increases, with the total energy expenditure constant.
 
 
-### Pathway Interrogation
 
-Pathway interrogation was performed with KEGG
+
 
 
