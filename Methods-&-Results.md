@@ -233,7 +233,7 @@ The upregulated genes in Serum as compared to BHI were similar in this analysis 
 
 ![Upregulated Purine metabolism genes](https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/figures/upregPurine.png)
 
-In the above figure, the pathway leading to nucleotide synthesis in E. faecalis can be seen. Eight of these nodes were upregulated in Serum as compared to control (2.4.2.1.4, 5.3.4.1.3, 2.1.2.2, 6.3.3.1, 6.3.2.6, 2.1.2.3, 3.3.4.1). See full pathway at [KEGG]( https://www.kegg.jp/kegg-bin/show_pathway?efu00230)
+In the above figure, the pathway leading to nucleotide synthesis in E. faecium can be seen. Eight of these nodes were upregulated in Serum as compared to control (2.4.2.1.4, 5.3.4.1.3, 2.1.2.2, 6.3.3.1, 6.3.2.6, 2.1.2.3, 3.3.4.1). See full pathway at [KEGG]( https://www.kegg.jp/kegg-bin/show_pathway?efu00230)
 
 
 ![Downregulated fatty acid related genes](https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/figures/FAdownreg.png)
