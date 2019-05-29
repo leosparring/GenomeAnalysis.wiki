@@ -232,5 +232,7 @@ The upregulated genes in Serum as compared to BHI were similar in this analysis 
 
 
 
+![Upregulated Purine metabolism genes](https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/figures/upregPurine.png)
 
+![Downregulated fatty acid related genes](https://github.com/leosparring/GenomeAnalysis/blob/master/genome_analysis/figures/FAdownreg.png)
 
